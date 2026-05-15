@@ -1,0 +1,34 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Team extends Model
+{
+    use HasFactory;
+
+    protected $fillable = [
+        'name',
+        'city',
+        'stadium',
+        'capacity',
+        'year_of_fundation',
+        'president_id'
+    ];
+
+    public function president()
+    {
+        return $this->belongsTo('App\Models\President');
+    }
+
+    public function players()
+    {
+        return $this->hasMany('App\Models\Player');
+    }
+    public function games()
+    {
+        return $this->belongsToMany('App\Models\Game', 'team_game');
+    }
+}
